@@ -1,0 +1,27 @@
+name: Build Nintendo DSi NDS
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-dsi:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip DSi project
+        run: unzip -o SeasonShelf-DSi.zip -d .
+
+      - name: Build SeasonShelf-DSi.nds
+        working-directory: SeasonShelf-DSi
+        run: make
+
+      - name: Upload NDS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SeasonShelf-DSi-nds
+          path: SeasonShelf-DSi/SeasonShelf-DSi.nds
